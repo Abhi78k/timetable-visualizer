@@ -22,6 +22,9 @@ const DAY_ALIASES = {
   saturday: 'saturday', sat: 'saturday'
 };
 
+// Semesters left out of the app. The CSV rows stay untouched.
+const HIDDEN_SEMESTERS = ['2'];
+
 const COMMON_COLUMNS = [
   'day', 'course_instance_id', 'course_code', 'course_name', 'teacher_id', 'teacher_name',
   'staff_code', 'room_number', 'block', 'group_name', 'department', 'semester', 'day_pattern'
@@ -154,7 +157,8 @@ function parseSource(source, problems) {
 
 export function loadSchedule() {
   const problems = [];
-  const sessions = SOURCES.flatMap((source) => parseSource(source, problems));
+  const sessions = SOURCES.flatMap((source) => parseSource(source, problems))
+    .filter((s) => !HIDDEN_SEMESTERS.includes(s.semester));
   fillMissingSections(sessions);
   return { sessions, problems };
 }

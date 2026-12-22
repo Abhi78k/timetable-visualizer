@@ -1,0 +1,114 @@
+:root {
+  --border: #dee2e6;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background: #f8f9fa;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.brand { font-size: 1.25rem; }
+.views { display: flex; flex-wrap: wrap; gap: 16px; }
+.views button { border: 0; padding: 4px 0; background: none; color: rgba(255, 255, 255, 0.85); }
+.views button.active { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+
+.card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d9e1e8;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(30, 41, 59, 0.06);
+}
+.empty { padding: 24px; text-align: center; color: #65717d; }
+.problem { padding: 10px 14px; border: 1px solid #f1b0b7; border-radius: 6px; background: #fdecee; color: #842029; }
+
+.filters-card { padding: 16px 18px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.filters label { display: grid; gap: 6px; min-width: 0; font-size: 0.84rem; font-weight: 650; color: #294154; }
+.filters input, .filters select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #d2dce5;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 400;
+}
+.summary { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 14px; color: #496579; font-size: 0.84rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button { padding: 6px 12px; border: 1px solid #d2dce5; border-radius: 6px; background: #fff; color: #294154; }
+
+.card-header {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border: 0;
+  background: #fff;
+  color: #65717d;
+  text-align: left;
+}
+.card-title { font-weight: 700; font-size: 1.02rem; color: #1f2937; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
+.time-col { width: 92px; }
+th { padding: 9px 5px; background: #2c3e50; color: #fff; }
+td { padding: 4px; border: 1px solid var(--border); text-align: center; vertical-align: top; }
+.section-row td { padding: 7px 10px; background: #e9ecef; color: #2c3e50; font-weight: 700; text-align: left; }
+.time-cell { vertical-align: middle; }
+.time-cell strong, .time-cell span { display: block; }
+.time-cell span { color: #65717d; }
+
+/* Room and teacher clashes stay visible: cells scroll instead of hiding sessions. */
+.cell { display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+.session {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid #dbe4ea;
+  border-left: 4px solid #27ae60;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+.session.lab { border-left-color: #3498db; }
+.session.batched { border-left-color: #f39c12; }
+.session strong { font-size: 0.76rem; padding: 0 16px; }
+.course { font-style: italic; }
+.teacher { color: #65717d; }
+.group-badge { position: absolute; top: 3px; right: 4px; font-weight: 700; color: #764ba2; }
+.batch { align-self: center; margin-top: 3px; padding: 1px 6px; border-radius: 4px; background: #d6eaf8; color: #17659b; font-weight: 700; }
+
+.day-pattern { padding: 7px 18px; border-top: 1px solid var(--border); background: #eef6fc; font-size: 0.8rem; color: #17659b; }
+.paired { align-self: center; font-weight: 700; color: #764ba2; }
+.instance { align-self: flex-start; margin-top: 4px; padding: 1px 4px; border-radius: 3px; background: rgba(38, 55, 70, 0.86); color: #fff; }
+
+@media print {
+  .navbar, .filters-card { display: none; }
+  main { display: block; padding: 0; }
+  .card { margin-bottom: 12px; overflow: visible; box-shadow: none; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0 !important; }
+  .cell { max-height: none; overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
